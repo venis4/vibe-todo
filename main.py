@@ -46,22 +46,18 @@ def show_menu():
     print("3. 완료")
     print("4. 삭제")
     print("5. 종료")
+    print("6. 검색")
 
 
-def show_todos(todos):
-    """할 일 목록을 번호, 상태, 할 일 세 칸짜리 표로 보여 줍니다."""
-    if not todos:
-        print("할 일이 없습니다.")
-        return
-
+def print_table(rows, title):
+    """(번호, 할 일) 묶음들을 번호, 상태, 할 일 세 칸짜리 표로 보여 줍니다."""
     # 표를 만들고 맨 위 제목 줄(칸 이름)을 정합니다.
-    table = Table(title="할 일 목록")
+    table = Table(title=title)
     table.add_column("번호", justify="right")  # 숫자는 오른쪽 정렬
     table.add_column("상태", justify="center")  # 상태는 가운데 정렬
     table.add_column("할 일")
 
-    # enumerate(..., start=1): 1번부터 번호를 붙여 하나씩 꺼냅니다.
-    for number, todo in enumerate(todos, start=1):
+    for number, todo in rows:
         # 완료한 일은 초록색 "완료", 아직 안 한 일은 그냥 "미완료"로 표시합니다.
         if todo["done"]:
             status = Text("완료", style="green")
@@ -71,6 +67,39 @@ def show_todos(todos):
         table.add_row(str(number), status, Text(todo["title"]))
 
     console.print(table)
+
+
+def show_todos(todos):
+    """할 일 목록 전체를 표로 보여 줍니다."""
+    if not todos:
+        print("할 일이 없습니다.")
+        return
+    # enumerate(..., start=1): 1번부터 번호를 붙여 (번호, 할 일) 묶음으로 만듭니다.
+    print_table(enumerate(todos, start=1), "할 일 목록")
+
+
+def search_todos(todos):
+    """검색어를 입력받아, 제목에 검색어가 들어간 할 일만 표로 보여 줍니다."""
+    if not todos:
+        print("할 일이 없습니다.")
+        return
+    keyword = input("검색어: ").strip()
+    if not keyword:
+        print("검색어가 비어 있습니다.")
+        return
+
+    # 제목에 검색어가 들어간 할 일만 골라 담습니다.
+    # 번호는 전체 목록의 번호를 그대로 써서, 완료·삭제할 때 같은 번호를 쓸 수 있게 합니다.
+    # lower(): 영어 대문자를 소문자로 바꿔서, 대소문자를 가리지 않고 찾습니다.
+    found = []
+    for number, todo in enumerate(todos, start=1):
+        if keyword.lower() in todo["title"].lower():
+            found.append((number, todo))
+
+    if not found:
+        print(f"'{keyword}'이(가) 들어간 할 일이 없습니다.")
+        return
+    print_table(found, f"'{keyword}' 검색 결과")
 
 
 def add_todo(todos):
@@ -147,8 +176,10 @@ def main():
         elif choice == "5":
             print("프로그램을 종료합니다.")
             break  # 반복을 멈춥니다.
+        elif choice == "6":
+            search_todos(todos)
         else:
-            print("1~5 중에서 골라 주세요.")
+            print("1~6 중에서 골라 주세요.")
 
 
 # 이 파일을 직접 실행했을 때만 main()을 부릅니다.

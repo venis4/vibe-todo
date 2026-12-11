@@ -16,14 +16,15 @@
 
 터미널에서 쓰는 할 일 관리 프로그램입니다. 실행: `uv run main.py`
 
-- 메뉴: 1. 목록 보기  2. 추가  3. 완료  4. 삭제  5. 종료. 5번을 고를 때까지 `main()`의 `while True` 반복문이 메뉴를 다시 보여 줍니다.
-- 목록은 rich의 `Table`로 번호·상태·할 일 세 칸 표로 보여 줍니다. 완료된 항목의 상태는 초록색 "완료", 나머지는 "미완료"입니다.
+- 메뉴: 1. 목록 보기  2. 추가  3. 완료  4. 삭제  5. 종료  6. 검색. 5번을 고를 때까지 `main()`의 `while True` 반복문이 메뉴를 다시 보여 줍니다.
+- 목록은 rich의 `Table`로 번호·상태·할 일 세 칸 표로 보여 줍니다. 표 그리기는 `print_table()`이 맡고, 목록 보기와 검색이 함께 씁니다.
+- 검색은 제목에 검색어가 들어간 할 일만 보여 줍니다. 영어 대소문자는 가리지 않고, 번호는 전체 목록의 번호를 그대로 씁니다. 완료된 항목의 상태는 초록색 "완료", 나머지는 "미완료"입니다.
 - 할 일 제목은 rich 마크업(`[...]`)으로 해석되지 않도록 `Text(...)`로 감싸서 출력합니다.
 - 완료·삭제에서 번호를 받을 때는 `ask_number()`가 입력을 검사하고, 리스트 위치(0부터 시작)를 돌려줍니다. 잘못된 입력이면 `None`을 돌려줍니다.
 
 ## 파일 구조
 
-- `main.py`: 프로그램 전체 (함수: `load_todos`, `save_todos`, `show_menu`, `show_todos`, `add_todo`, `ask_number`, `complete_todo`, `delete_todo`, `main`)
+- `main.py`: 프로그램 전체 (함수: `load_todos`, `save_todos`, `show_menu`, `print_table`, `show_todos`, `search_todos`, `add_todo`, `ask_number`, `complete_todo`, `delete_todo`, `main`)
 - `todos.json`: 할 일 데이터 (프로그램이 자동으로 만듦)
 - `pyproject.toml` / `uv.lock`: 의존성 정보 (현재 의존성은 `rich` 하나)
 
